@@ -1,0 +1,33 @@
+services:
+  # Backend API Service
+  - type: web
+    name: ecommerce-api
+    env: node
+    plan: free
+    buildCommand: cd project && npm install
+    startCommand: cd project && node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: MONGODB_URI
+        sync: false
+      - key: DB_NAME
+        value: ecommerce
+      - key: JWT_SECRET
+        sync: false
+    healthCheckPath: /api/categories
+
+  # Frontend Service
+  - type: web
+    name: ecommerce-frontend
+    env: node
+    plan: free
+    buildCommand: cd project && npm install && npm run build
+    startCommand: cd project && npm run preview
+    envVars:
+      - key: VITE_API_URL
+        value: https://ecommerce-api.onrender.com/api
+    staticPublishPath: project/dist
+
